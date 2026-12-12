@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>АгроМир</title>
+    <meta name="description" content="Портфолио дизайнера Серёжи Стрижина: фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Серёжа Стрижин">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Портфолио — Серёжа Стрижин">
+    <meta property="og:description" content="Фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta property="og:url" content="https://quickystart.github.io/portfolio-3/index.html">
+    <meta property="og:image" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <meta property="og:image:secure_url" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Портфолио Серёжи Стрижина">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Портфолио — Серёжа Стрижин">
+    <meta name="twitter:description" content="Фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta name="twitter:image" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <link rel="icon" type="image/png" href="images/favicon-inverted.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="images/favicon-inverted.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/ids.css?v=2">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/promo-block.css">
+    <link rel="stylesheet" href="css/footnotes.css">
+<style>
+  html {
+    background-color: #000000;
+    color-scheme: dark;
+  }
+
+  body.ids {
+    --ids__text-RGB: 238, 238, 240;
+    --ids__link-RGB: 168, 168, 174;
+    --ids__background-RGB: 0, 0, 0;
+    background-color: #000000;
+  }
+
+  /* Заголовок: от формата «Я Серёжа» берём только размер
+     и межбуквенное расстояние. */
+  .ids .moc-heading {
+    font-size: 2.776em;
+    letter-spacing: -0.1em;
+    line-height: calc(var(--ids__density) * 0.72);
+  }
+
+  /* Кнопки в header — полые круги с белым контуром. */
+  .ids header .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.856rem;
+    height: 2.856rem;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    /* Браузер округляет border < 2px до 1px, поэтому контур
+       рисуем inset-тенью — она сохраняет дробную толщину 1.5px. */
+    box-shadow: inset 0 0 0 1.5px #ffffff;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .ids header .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* Header в начале страницы: не фиксируется при прокрутке. */
+  .scroll-header {
+    position: static;
+    width: 100%;
+    font-size: 1.4em;
+    justify-content: center;
+    padding-top: 1em;
+    padding-left: 0;
+    padding-right: 0;
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  .main-nav.ids__wrapper.L {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8em;
+  }
+
+  .scroll-header .main-nav.ids__wrapper.L {
+    justify-content: space-between;
+  }
+
+  .header__naming {
+    display: block;
+    height: 1.6em;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .ids header .header__naming-link {
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    corner-shape: initial;
+    overflow: visible;
+    font-size: inherit;
+    text-decoration: none;
+  }
+
+  .ids header .header__naming-link:hover {
+    background: transparent;
+  }
+
+@media (width < 765px) {
+  .moc-heading {
+    font-size: calc(55.662pt * 0.28 * 1.5) !important;
+  }
+  .scroll-header {
+    position: static;
+    padding-top: 1.5em;
+  }
+  .section.ids__wrapper.L {
+    padding-top: 0;
+  }
+  .ids ol:has(a[href^="http"]),
+  .ids li:has(a[href^="http"]),
+  .ids a[href^="http"],
+  .ids a[href^="http"] p {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .ids a[href^="http"] {
+    padding: 0.4em 0 !important;
+  }
+}
+
+/* Footer с кнопками проектов из index (#projects).
+   Карточка на всех ширинах — как мобильная на index:
+   картинка сверху, под ней текст, рядом кружок со стрелкой.
+   Десктоп: карточки в ряд. Мобильная: колонка с теми же
+   отступами, что у #projects на index. */
+.moc-footer-projects__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.5em;
+}
+
+.moc-footer-projects__item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ids .moc-footer-projects .ids__sequence-item > a.moc-footer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36em;
+  align-items: stretch;
+  height: 100%;
+  color: rgb(var(--ids__text-RGB));
+  text-decoration: none;
+  position: relative;
+}
+
+.ids .moc-footer-projects .ids__sequence-item > a.moc-footer-card .moc-card__figure {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4/3;
+  margin: 0 0 0.48em;
+  position: relative;
+  overflow: hidden;
+  /* Без скруглений: перекрываем радиус и squircle-маску из ids.css. */
+  border-radius: 0;
+  corner-shape: round;
+  mask: none !important;
+  -webkit-mask: none !important;
+  background: rgb(var(--ids__background-RGB));
+}
+
+/* Первый элемент (Mother of cuts): увеличен отступ между картинкой и текстом на 15% + еще 15% */
+.ids .moc-footer-projects .ids__sequence-item:first-child > a.moc-footer-card .moc-card__figure {
+  margin-bottom: 0.6348em; /* 0.48em * 1.15 * 1.15 */
+}
+
+.ids .moc-footer-projects .ids__sequence-item > a.moc-footer-card .moc-card__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Карточка Better UI: картинка внутри контейнера на 30% ниже по вертикали,
+   затем ещё на 30% ниже (30% -> 0%). */
+.ids .moc-footer-projects .ids__sequence-item > a[href="better_ui_new.html"] .moc-card__figure img {
+  object-position: center 0%;
+}
+
+.ids .moc-footer-projects .moc-footer-card .moc-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  color: rgb(var(--ids__text-RGB));
+}
+
+.ids .moc-footer-projects .moc-footer-card .moc-card__header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  align-self: stretch;
+}
+.ids .moc-footer-projects .moc-footer-card .moc-card__button {
+  flex: none;
+  margin-left: auto;
+}
+
+.ids .moc-footer-projects .moc-footer-card .moc-heading--paragraph {
+  margin: 0;
+  font-size: 1rem !important;
+  font-weight: 400;
+  line-height: var(--ids__density);
+  letter-spacing: normal;
+  color: rgb(var(--ids__text-RGB));
+  flex: 1;
+  min-width: 0;
+}
+
+.ids .moc-footer-projects .moc-footer-card .moc-card__text {
+  margin: 0;
+  font-size: 0.95em;
+  line-height: var(--ids__density);
+  color: rgb(var(--ids__text-RGB));
+}
+
+.ids .moc-footer-projects .moc-footer-card .moc-card__button {
+  display: flex;
+  flex: none;
+  position: static;
+  margin: 0;
+}
+
+/* Кружок со стрелкой — как .moc-card__button .header-btn на index. */
+.ids .moc-footer-projects .moc-footer-card .header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4em;
+  height: 2.4em;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #ffffff;
+  color: #ffffff;
+  background: transparent;
+  font-weight: 400;
+  line-height: 1.2;
+  font-size: 0.85em;
+  text-align: center;
+  transform: translateY(-3%);
+  transition: background 0.3s ease;
+}
+
+.ids .moc-footer-projects .moc-footer-card:hover .header-btn,
+.ids .moc-footer-projects .moc-footer-card:focus-visible .header-btn {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ids .moc-footer-projects .moc-footer-card:focus-visible {
+  outline: 1.5px solid #ffffff;
+  outline-offset: 0.4em;
+}
+
+/* Заголовок футера "Посмотреть также:" — как заголовок страницы .moc-heading */
+.ids .moc-footer-projects__title {
+  margin: 0 0 0.8em;
+  font-size: 2.776em;
+  font-weight: 600;
+  letter-spacing: -0.1em;
+  line-height: calc(var(--ids__density) * 0.72);
+  color: rgb(var(--ids__text-RGB));
+}
+
+/* Мобильная версия заголовка — как у .moc-heading на мобильном */
+@media (width < 765px) {
+  .ids .moc-footer-projects__title {
+    font-size: calc(55.662pt * 0.28 * 1.5);
+    margin-bottom: 0.5em;
+  }
+}
+
+/* Мобильная версия: колонка, отступы как у #projects на index
+   (--gap: 0.1em у последовательности, min-height: 30em и
+   margin-bottom: -9em у карточек, текст .moc-card__text скрыт). */
+@media (width < 765px) {
+  .moc-footer-projects__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.1em;
+    padding: 0;
+  }
+
+  .moc-footer-projects__item {
+    flex: none;
+    width: 100%;
+    min-height: 30em;
+    margin-bottom: -9em !important;
+  }
+
+  .ids .moc-footer-projects .moc-footer-card .moc-heading--paragraph {
+    font-size: 1rem !important;
+    font-weight: 400;
+    line-height: var(--ids__density);
+    letter-spacing: normal;
+  }
+
+  .ids .moc-footer-projects .moc-footer-card .moc-card__text {
+    display: none !important;
+  }
+}
+
+/* Footer: три заголовка-кнопки в одну линию внутри ids__wrapper L.
+   Сетка 1fr / auto / 1fr: первая кнопка прижата левым краем к левому
+   краю поля, третья — правым краем к правому, а средняя независимо
+   от её ширины всегда стоит строго по центру поля. */
+.ids .footer-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1.5em;
+}
+
+.ids .footer-links__item {
+  margin: 0;
+  /* Те же метрики, что у заголовка .moc-heading на motherofcuts:
+     2.776em, letter-spacing -0.1em, плотный line-height, вес 600.
+     На узких экранах размер пропорционально ужимается через vw,
+     иначе три кнопки в ряд не поместятся в поле. */
+  font-size: min(2.776em, 4.16vw);
+  font-weight: 600;
+  letter-spacing: -0.1em;
+  line-height: calc(var(--ids__density) * 0.72);
+  white-space: nowrap;
+}
+
+.ids .footer-links__item--left {
+  justify-self: start;
+  text-align: left;
+}
+
+.ids .footer-links__item--center {
+  justify-self: center;
+  text-align: center;
+}
+
+.ids .footer-links__item--right {
+  justify-self: end;
+  text-align: right;
+}
+
+.ids .footer-links__item a {
+  color: rgb(var(--ids__text-RGB));
+  text-decoration: none;
+  transition: color 0.35s ease;
+}
+
+.ids .footer-links__item a:hover {
+  color: rgb(var(--ids__link-RGB));
+  transition: color 0s ease;
+}
+
+.ids .footer-links__item a:focus-visible {
+  outline: 2px solid rgb(var(--ids__text-RGB));
+  outline-offset: 0.15em;
+}
+
+/* Стрелка ↗ справа от заголовка, поднята к его верхнему углу. */
+.ids .footer-links__arrow {
+  display: inline-block;
+  position: relative;
+  top: -0.95em;
+  margin-left: 0.3em;
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  transition: transform 0.35s ease;
+}
+
+.ids .footer-links__item a:hover .footer-links__arrow {
+  transform: translate(0.14em, -0.14em);
+  transition: transform 0s ease;
+}
+
+/* Десктоп: сверху у footer с кнопками ещё +50%, снизу -50% от исходного +25%. */
+@media (width >= 765px) {
+  .ids #contacts .ids__space.L {
+    height: calc(var(--ids__density) * 5.625em); /* 2.4em * 1.25 * 1.25 * 1.5 */
+  }
+
+  .ids #contacts .ids__space.XL {
+    height: calc(var(--ids__density) * 2.5em); /* 4em * 1.25 * 0.5 */
+  }
+}
+</style>
+  </head>
+<body>
+<header class="scroll-header" id="scroll-header">
+    <nav class="main-nav ids__wrapper L" aria-label="Основная навигация при прокрутке">
+        <a class="nav-btn" href="https://t.me/strijyngd" target="_blank" rel="noopener">TG</a>
+        <a class="header__naming-link" href="index.html"><img class="header__naming" src="images/gallery/naming_dw.webp" alt=""></a>
+        <a class="nav-btn" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+</header>
+<div class="ids__space S"></div>
+<div class="section ids__wrapper L">
+<ids-gallery class="ids-gallery ids-gallery--split">
+
+<figure>
+  <a href="images/gallery/agromir_bunner_upd.webp" data-pswp-width="1500" data-pswp-height="900">
+    <img src="images/gallery/agromir_bunner_upd.webp">
+  </a>
+</figure>
+<div class="ids__space"></div>
+<div class="ids__text-widt">
+  <h3 class="moc-heading">Айдентика холдинга</h3>
+<p>Задача заключалась в создании современной айдентики, передающей технологичность, качество и безопасность без стереотипных образов агросферы.</p>
+<div class="ids__space S"></div>
+<p>Основой логотипа стала форма теплицы — полукруг, из которого я вывел буквы «А» и «М», объединив их в лигатуру с силуэтом ветки. Циановый цвет
+визуально сближает бренд с технологичными компаниями и помогает выделиться на фоне привычной эстетики агросферы. Минималистичная геометрия
+поддерживает современный характер айдентики.</p>
+<div class="ids__space S"></div>
+<p>На основе полукруга я разработал модульные паттерны, которые позволяют создавать разнообразные композиции и размещать внутри разные объекты
+без потери визуального единства. Палитра из чёрного, циана и белого обеспечивает гибкость логотипа на разных носителях.</p>
+<div class="ids__space M"></div>
+</div>
+  <figure>
+    <a href="images/gallery/agromir_long.webp" data-pswp-width="1500" data-pswp-height="500">
+      <img src="images/gallery/agromir_long.webp">
+    </a>
+  </figure>
+<div class="ids__space S"></div>
+<figure>
+  <a href="images/gallery/agromir_container.webp" data-pswp-width="1000" data-pswp-height="1000">
+    <img src="images/gallery/agromir_container.webp">
+  </a>
+</figure> 
+</ids-gallery>
+</div>
+</div>
+</main>
+</body>
+
+<div class="ids__space XL"></div>
+
+<footer class="moc-footer-projects" aria-label="Другие проекты">
+  <div class="ids__wrapper L">
+    <h4 class="moc-footer-projects__title">Посмотреть также:</h4>
+    <div class="ids__space S"></div>
+    <div class="moc-footer-projects__list">
+
+      <div class="ids__sequence-item ids__sequence-item--feature moc-footer-projects__item">
+        <a href="motherofcuts.html" class="moc-card moc-footer-card">
+          <figure class="moc-card__figure">
+            <img src="images/gallery/moc_bunner_1.webp" alt="Mother of cuts">
+          </figure>
+          <div class="moc-card__body">
+            <div class="moc-card__header-row">
+              <h3 class="moc-heading moc-heading--paragraph">Фирменный стиль для бренда барбера</h3>
+              <div class="moc-card__button"><span class="header-btn" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="ids__sequence-item ids__sequence-item--feature moc-footer-projects__item">
+        <a href="newtech_new.html" class="moc-card moc-footer-card">
+          <figure class="moc-card__figure">
+            <img src="images/gallery/newtech_main_bunner.webp" alt="Новые технологии">
+          </figure>
+          <div class="moc-card__body">
+            <div class="moc-card__header-row">
+              <h3 class="moc-heading moc-heading--paragraph">Ребрендинг провайдера «Новые технологии»</h3>
+              <div class="moc-card__button"><span class="header-btn" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="ids__sequence-item ids__sequence-item--feature moc-footer-projects__item">
+        <a href="better_ui_new.html" class="moc-card moc-footer-card">
+          <figure class="moc-card__figure">
+            <img src="images/gallery/better_ui_button.webp" alt="Better UI">
+          </figure>
+          <div class="moc-card__body">
+            <div class="moc-card__header-row">
+              <h3 class="moc-heading moc-heading--paragraph">Дизайн-исследование сервиса покупки билетов</h3>
+              <div class="moc-card__button"><span class="header-btn" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<footer id="contacts">
+  <div class="ids__space L"></div>
+  <div class="ids__wrapper L">
+    <nav class="footer-links" aria-label="Контакты и соцсети">
+      <h2 class="footer-links__item footer-links__item--left"><a href="https://t.me/strijyngd" target="_blank" rel="noopener noreferrer">Telegram<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+      <h2 class="footer-links__item footer-links__item--center"><a href="mailto:strijyn@proton.me">strijyn@proton.me<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+      <h2 class="footer-links__item footer-links__item--right"><a href="https://www.instagram.com/strijyn/" target="_blank" rel="noopener noreferrer">Instagram<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+    </nav>
+  </div>
+  <div class="ids__space XL"></div>
+</footer>
+
+<body class="ids">
+<script src="./js/lib/photoswipe.umd.min.js"></script>
+<script src="./js/lib/photoswipe-lightbox.umd.min.js"></script>
+<script src="./js/gallery.js"></script>
+<script src="./js/sleepy.js"></script>
+<script src="./js/footnotes.js"></script>
+<script src="./js/promo-block.js"></script>
+<script src="./js/prepositions.js"></script>
+</body>
+
+</body>
+</html>
+
+

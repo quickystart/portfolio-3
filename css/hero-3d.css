@@ -1,0 +1,302 @@
+/* Интерактивная 3D-модель персонажа главной страницы.
+   Сам персонаж рисуется одним canvas, закреплённым в окне (см. .hero-3d__canvas),
+   но остаётся внутри своей секции и уезжает вверх вместе с ней. */
+
+.hero-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+.hero-3d {
+  position: relative;
+  width: 100%;
+  /* Высота следует за шириной, чтобы фон-надпись (85% ширины)
+     всегда помещалась целиком и не обрезалась по краям. */
+  height: auto;
+  aspect-ratio: 2.85 / 1;
+  min-height: clamp(320px, 58vh, 700px);
+  overflow: hidden;
+  cursor: default;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  /* Свет должен быть только на самой модели, а не на всей области. */
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-3d:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+  .hero-3d__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 2.6em;
+    padding-left: 7.5%;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+.hero-3d__backdrop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* На десктопе надпись занимает левую часть hero, персонаж — правую
+   (сдвиг камеры задаётся в js/tree.js). Картинка ограничена по размеру,
+   чтобы целиком помещаться в секцию и не растягивать страницу. */
+@media (width >= 765px) {
+  /* Картинка ещё на 20% больше: hero выше, а надпись выровнена
+     по горизонтали с персонажем (общий центр по вертикали). */
+  .hero-3d {
+    min-height: clamp(320px, 72vh, 700px);
+  }
+
+  .hero-3d__backdrop {
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 0;
+    padding-left: 7.5%;
+  }
+
+  .hero-3d__backdrop .ids__wrapper.L {
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-3d__backdrop img {
+    width: auto;
+    height: auto;
+    max-width: min(72vw, 1116px);
+    max-height: min(82.8vh, 684px);
+    object-fit: contain;
+  }
+}
+
+/* Фиксированный canvas: персонаж живёт в окне внутри своей секции. */
+.hero-3d__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-3d__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.is-over-model,
+body.is-over-model .hero-3d {
+  cursor: pointer;
+}
+
+body.is-dragging-model,
+body.is-dragging-model * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.hero-3d__hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(10px, 2.4vh, 22px);
+  margin: 0;
+  padding: 0.4em 0.95em;
+  transform: translateX(-50%);
+  border-radius: 0.5em;
+  corner-shape: squircle;
+  background: rgba(255, 255, 255, 0.55);
+  color: rgba(70, 70, 70, 0.75);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hero-3d.is-ready .hero-3d__hint {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+
+.hero-3d.is-dragging .hero-3d__hint {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.hero-3d__loader {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8rem;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.hero-3d__spinner {
+  width: 1.5em;
+  height: 1.5em;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: hero-3d-spin 0.9s linear infinite;
+}
+
+.hero-3d.is-ready .hero-3d__loader,
+.hero-3d.has-error .hero-3d__loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-3d.has-error .hero-3d__spinner {
+  display: none;
+}
+
+.hero-3d.has-error .hero-3d__loader-text {
+  max-width: 22em;
+  padding: 0 1.5em;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.hero-3d__status {
+  margin-top: calc(var(--ids__density) * 2.187em);
+}
+
+.hero-3d__status-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.hero-3d__status-item {
+  color: rgba(70, 70, 70, 0.8);
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+
+.hero-3d__status-item--left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  text-align: left;
+}
+
+.hero-3d__status-item--right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15em;
+  text-align: right;
+}
+
+.hero-3d__status-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.hero-3d__status-dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #2ecc71;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0.12em rgba(46, 204, 113, 0.25);
+}
+
+.hero-3d__status-dot.is-offline {
+  background: #e74c3c;
+  box-shadow: 0 0 0 0.12em rgba(231, 76, 60, 0.25);
+}
+
+@keyframes hero-3d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (width < 765px) {
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: flex-start;
+  }
+
+  header {
+    position: static;
+    top: auto;
+    z-index: auto;
+  }
+
+  /* Мобильный hero больше на 40%: 87vh → 121.8vh. */
+  .hero-3d {
+    min-height: clamp(672px, 121.8vh, 1470px);
+    margin-top: 0;
+  }
+
+  .hero-3d__backdrop {
+    position: static;
+    flex-shrink: 0;
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  /* Раньше canvas сдвигали вниз на 15vh, из-за чего при прокрутке
+     его верхняя граница обрезала персонажа — казалось, что его
+     перекрывает плашка цвета фона. Сдвиг теперь задаётся в камере
+     (см. js/tree.js), поэтому canvas остаётся во всё окно. */
+
+  .hero-3d__loader {
+    display: none;
+  }
+
+  .hero-3d__status {
+    margin-bottom: 3.84vh;
+  }
+
+  .hero-3d__hint {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d__spinner {
+    animation-duration: 2.4s;
+  }
+
+  .hero-3d__hint,
+  .hero-3d__loader {
+    transition: none;
+  }
+}

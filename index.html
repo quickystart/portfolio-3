@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Портфолио</title>
+    <meta name="description" content="Портфолио дизайнера Серёжи Стрижина: фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Серёжа Стрижин">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Портфолио — Серёжа Стрижин">
+    <meta property="og:description" content="Фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta property="og:url" content="https://quickystart.github.io/portfolio-3/index.html">
+    <meta property="og:image" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <meta property="og:image:secure_url" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Портфолио Серёжи Стрижина">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Портфолио — Серёжа Стрижин">
+    <meta name="twitter:description" content="Фирменные стили, интерфейсы и брендинг. Айдентика, упаковка, UI.">
+    <meta name="twitter:image" content="https://quickystart.github.io/portfolio-3/images/og.jpg">
+    <link rel="icon" type="image/png" href="images/favicon-inverted.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/ids.css?v=2">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/promo-block.css">
+    <link rel="stylesheet" href="css/footnotes.css">
+    <link rel="stylesheet" href="css/hero-3d.css?v=18">
+    <link rel="stylesheet" href="css/create.css?v=49">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./js/lib/three/three.module.js",
+          "three/addons/": "./js/lib/three/addons/"
+        }
+      }
+    </script>
+    <style>
+      .ids header > a {
+        text-decoration: none;
+        font-size: 0.805em;
+      }
+      .ids header > a strong {
+        font-weight: bold;
+      }
+
+      .ids .ids__sequence-item > a > figure > h5 {
+        display: inline-flex;
+        align-items: center;
+        right: auto;
+        max-width: calc(100% - var(--ids__density) * 2em);
+        padding: 0.35em 0.9em;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 0.5em;
+        corner-shape: squircle;
+        text-decoration: none;
+        color: rgb(70, 70, 74);
+        font-size: 0.805em;
+        font-weight: 600;
+        transition: color 0.5s ease, background 0.5s ease;
+      }
+      .ids .ids__sequence-item > a:hover > figure > h5 {
+        color: rgb(85, 85, 85);
+        transition: color 0s ease;
+      }
+      .ids .ids__sequence-item > a > figure > h5 .ids-card-arrow {
+        margin-left: 0.3em;
+      }
+
+      .ids .ids__sequence-item > a.moc-card > figure {
+        position: relative;
+      }
+      .ids .ids__sequence-item > a.moc-card .moc-card__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(var(--ids__density) * 1em);
+        background: #000;
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        box-sizing: border-box;
+      }
+      .ids .ids__sequence-item > a.moc-card:hover .moc-card__overlay,
+      .ids .ids__sequence-item > a.moc-card:focus-visible .moc-card__overlay,
+      .ids .ids__sequence-item > a.moc-card:focus-within .moc-card__overlay,
+      .ids .ids__sequence-item > a.moc-card > figure:hover .moc-card__overlay {
+        opacity: 1;
+      }
+      .ids .ids__sequence-item > a.moc-card:hover > figure > h5,
+      .ids .ids__sequence-item > a.moc-card:focus-visible > figure > h5,
+      .ids .ids__sequence-item > a.moc-card:focus-within > figure > h5,
+      .ids .ids__sequence-item > a.moc-card > figure:hover > h5 {
+        opacity: 0;
+      }
+      .ids .moc-card__content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+      }
+      .ids .moc-card__title {
+        margin: 0;
+        font-size: 3.864em;
+        letter-spacing: -0.1em;
+        line-height: 1.2em;
+        font-weight: 600;
+        color: #fff;
+      }
+      /* Заголовок в карточке Mother of cuts: тот же формат, что на странице motherofcuts,
+         но в 1.5 раза меньше. */
+      .ids .moc-card--feature .moc-heading {
+        font-size: 2.776em;
+        letter-spacing: -0.1em;
+        line-height: calc(var(--ids__density) * 0.72);
+      }
+
+      .ids .moc-card__text {
+        margin: 0;
+        font-size: 0.95em;
+        line-height: var(--ids__density);
+        color: #fff;
+      }
+      .ids .moc-card__more {
+        margin: 0;
+        text-align: center;
+        font-size: 0.95em;
+        color: #fff;
+      }
+
+      @media (width < 765px) {
+        .ids .ids__sequence-item > a.moc-card .moc-card__overlay {
+          display: none !important;
+        }
+        .ids .ids__sequence-item > a > figure {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          background: rgba(236, 236, 236, 0.85);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-radius: var(--ids__radius);
+          corner-shape: squircle;
+          overflow: hidden;
+        }
+        .ids .ids__sequence-item > a[href="jarofoil_up.html"] > figure {
+          background: rgba(236, 236, 236, 0.85);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+        }
+        .ids .ids__sequence-item > a[href="jarofoil_up.html"] > figure > .jarofoil-up-img {
+          display: block;
+          overflow: hidden;
+        }
+        .ids .ids__sequence-item > a[href="jarofoil_up.html"] > figure > .jarofoil-up-img > img {
+          border-radius: 0;
+          transform: scale(1.1) translateY(-4%);
+          transform-origin: top center;
+        }
+        .ids .ids__sequence-item > a > figure > h5 {
+          position: static;
+          left: auto;
+          right: auto;
+          bottom: auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5em;
+          max-width: none;
+          background: none;
+          padding: 0.7em 0.9em;
+          margin: 0;
+          color: rgb(85, 85, 85);
+          font-size: 0.805em;
+          font-weight: 600;
+          text-align: left;
+        }
+        .ids .ids__sequence-item > a > figure > h5 .ids-card-arrow {
+          flex: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 1.5em;
+          height: 1.5em;
+          padding-bottom: 0.15em;
+          border-radius: 50%;
+          background: rgb(85, 85, 85);
+          color: rgb(var(--ids__background-RGB));
+          line-height: 1;
+        }
+        .ids .ids__sequence-item a[href="jarofoil.html"] h5 {
+          color: rgb(85, 85, 85);
+        }
+        .ids .ids__sequence-item > a:hover > figure > h5 {
+          color: rgb(85, 85, 85);
+          transition: color 0.5s ease;
+        }
+        .ids .ids__sequence.XL {
+          padding: 0;
+          --gap: 1em;
+        }
+        @supports not (corner-shape: squircle) {
+          .ids .ids__sequence-item > a > figure {
+            mask:
+              url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,1 c0,-1 0,-1 1,-1 l99,0 l0,100 l-100,0 Z"/></svg>') top left / calc(var(--ids__radius) * 100) no-repeat intersect,
+              url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l99,0 c1,0 1,0 1,1 l0,99 l-100,0 l0,-100 Z"/></svg>') top right / calc(var(--ids__radius) * 100) no-repeat intersect,
+              url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l100,0 l0,99 c0,1 -0,1 -1,1 l-99,0 Z"/></svg>') bottom right / calc(var(--ids__radius) * 100) no-repeat intersect,
+              url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="m0,0 l100,0 l0,100 l-99,0 c-1,0 -1,-0 -1,-1 Z"/></svg>') bottom left / calc(var(--ids__radius) * 100) no-repeat intersect
+            ;
+            border-radius: 0;
+            border-radius: initial;
+          }
+        }
+      }
+
+      body.no-scroll,
+      html.no-scroll {
+        overflow: hidden;
+      }
+
+      .burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4.2px;
+        width: 24.5px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+      .burger span {
+        display: block;
+        width: 100%;
+        height: 1.4px;
+        background: rgb(var(--ids__link-RGB));
+        border-radius: 1.4px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .burger.open span:first-child {
+        transform: translateY(1.4px) rotate(45deg);
+      }
+      .burger.open span:last-child {
+        transform: translateY(-4.2px) rotate(-45deg);
+      }
+
+      @media (width <= 765px) {
+        header {
+          position: relative;
+          padding-left: calc(var(--ids__density) * 0.6em - 0.37em + 0.61em);
+          padding-right: calc(var(--ids__density) * 0.6em);
+        }
+        .burger {
+          display: flex;
+          z-index: 11;
+          margin-right: 0.61em;
+        }
+      }
+
+      html {
+        background-color: #000000;
+        color-scheme: dark;
+      }
+
+      body.ids {
+        --ids__text-RGB: 238, 238, 240;
+        --ids__link-RGB: 168, 168, 174;
+        --ids__background-RGB: 0, 0, 0;
+        background-color: #000000;
+      }
+
+      @media (width < 765px) {
+        .ids .ids__sequence-item > a > figure > h5 .ids-card-arrow {
+          color: #f4f4f6;
+        }
+      }
+
+      /* Кнопки в header — полые круги с белым контуром. */
+      .ids header .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.856rem;
+        height: 2.856rem;
+        box-sizing: border-box;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        /* Браузер округляет border < 2px до 1px, поэтому контур
+           рисуем inset-тенью — она сохраняет дробную толщину 1.5px. */
+        box-shadow: inset 0 0 0 1.5px #ffffff;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        background: transparent !important;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .ids header .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.12) !important;
+      }
+      /* В hero обычный header: только TG и CV, без naming_b. */
+      .hero-header {
+        font-size: 1.4em;
+        justify-content: center;
+        padding-top: 1em;
+        padding-left: 0;
+        padding-right: 0;
+        background: transparent;
+      }
+
+      /* При подходе к блоку «Я Серёжа» сверху выплывает другой header. */
+      .scroll-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 110;
+        width: 100%;
+        font-size: 1.4em;
+        justify-content: center;
+        padding-top: 1em;
+        padding-left: 0;
+        padding-right: 0;
+        background: transparent !important;
+        background-image: none !important;
+        transform: translateY(-100%);
+        transition: transform 0.45s ease;
+        pointer-events: none;
+      }
+
+      .scroll-header.is-visible {
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .main-nav.ids__wrapper.L {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8em;
+      }
+
+      .scroll-header .main-nav.ids__wrapper.L {
+        justify-content: space-between;
+      }
+
+      .header__naming {
+        display: block;
+        height: 1.6em;
+        width: auto;
+        max-width: 40%;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* Мобильная версия: naming_about накладывается на hero поверх
+         персонажа. На десктопе слой скрыт. */
+      .hero-about-naming {
+        display: none;
+      }
+
+      @media (width < 765px) {
+        .hero-about-naming {
+          display: block;
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 46%;
+          z-index: 10;
+          padding: 0 calc(var(--ids__density) * 0.6em);
+          pointer-events: none;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+
+        .hero-about-naming img {
+          display: block;
+          width: 100%;
+          max-width: 340px;
+          height: auto;
+          margin: 0 auto;
+          opacity: 0.9;
+          pointer-events: none;
+          user-select: none;
+        }
+      }
+
+      /* Одна общая пилюля с двумя ссылками внутри */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 1.5em;
+        transition: background 0.3s ease;
+      }
+
+      .pill__item {
+        padding: 0.35em 1em;
+        color: #ffffff;
+        font-size: 0.85em;
+        font-weight: 400;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .pill__item:first-child {
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .pill__item:hover {
+        color: #b3b3b3;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .pill:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      @media (width < 766px) {
+        .hero-header,
+        .scroll-header {
+          padding-top: 1.5em;
+        }
+
+        .pill__item {
+          font-size: 0.8em;
+        }
+      }
+
+      /* Блок «Обо мне»: кнопки закрепляются на экране, пока длится
+         область прокрутки, затем уходят вместе со страницей. */
+      #about {
+        height: 200vh;
+      }
+
+      .about__sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .about__showcase {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        /* Воздух между header и кнопками — 7.860625% высоты экрана,
+           и воздух под кнопками. */
+        padding-top: 7.860625vh;
+        padding-bottom: 2em;
+      }
+
+      /* Сами картинки — кнопки: стоят вплотную друг к другу. */
+      .about__visual {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+      }
+
+      .about__image-btn {
+        position: relative;
+        display: block;
+        flex: 0 0 auto;
+        width: min(49.8vw, 654px);
+        aspect-ratio: 1;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        appearance: none;
+        cursor: pointer;
+        outline: none;
+        touch-action: manipulation;
+      }
+
+      .about__image-btn img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .about__image-base {
+        opacity: 0.32;
+        transition: opacity 0.45s ease;
+      }
+
+      .about__image-white {
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+
+      /* Состояние из прокрутки работает и на десктопе, и на мобильном. */
+      .about__image-btn.is-active .about__image-base {
+        opacity: 0;
+      }
+
+      .about__image-btn.is-active .about__image-white {
+        opacity: 1;
+      }
+
+      @media (width < 765px) {
+        /* Мобильная версия: та же область прокрутки и фиксация,
+           кнопки-картинки идут сверху вниз по вертикальной оси. */
+        .about__showcase {
+          display: flex;
+          justify-content: center;
+          margin: 0;
+        }
+
+        .about__visual {
+          flex-direction: column;
+          align-items: center;
+          gap: 0;
+        }
+
+      }
+
+      /* Десктоп: кнопки ещё на 1% больше, но ряд всегда вписан
+         в ширину ids wrapper L (три кнопки без зазоров). */
+      @media (width >= 765px) {
+        .about__image-btn {
+          width: min(41.7045867vw, 547.686741px, 33.333%);
+        }
+      }
+
+      .progress {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.5em 0;
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      .progress__char {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+        /* Поднимаем персонажа на 15% его высоты над точкой. */
+        transform: translateY(-15%);
+        transition: left 0.12s linear;
+      }
+
+      .progress .ids__wrapper {
+        padding: 0;
+      }
+
+      .progress__track {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        min-height: 14px;
+      }
+
+      .progress__line {
+        flex: 1;
+        height: 4px;
+        background: #ffffff;
+        margin: 0;
+      }
+
+      .progress__dot {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+        flex: 0 0 auto;
+      }
+
+      /* На десктопе линия вдвое короче; точки вплотную к её концам. */
+      @media (width >= 765px) {
+        .progress .ids__wrapper.L {
+          width: 42.5%;
+        }
+      }
+
+      /* В мобильной версии линия на 30% длиннее десктопной. */
+      @media (width < 765px) {
+        .progress .ids__wrapper.L {
+          width: calc(55.25% - 8.4px);
+        }
+      }
+
+      /* Footer: три заголовка-кнопки в одну линию внутри ids__wrapper L.
+         Сетка 1fr / auto / 1fr: первая кнопка прижата левым краем к левому
+         краю поля, третья — правым краем к правому, а средняя независимо
+         от её ширины всегда стоит строго по центру поля. */
+      .ids .footer-links {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 1.5em;
+      }
+
+      .ids .footer-links__item {
+        margin: 0;
+        /* Те же метрики, что у заголовка .moc-heading на motherofcuts:
+           2.776em, letter-spacing -0.1em, плотный line-height, вес 600.
+           На узких экранах размер пропорционально ужимается через vw,
+           иначе три кнопки в ряд не поместятся в поле. */
+        font-size: min(2.776em, 4.16vw);
+        font-weight: 600;
+        letter-spacing: -0.1em;
+        line-height: calc(var(--ids__density) * 0.72);
+        white-space: nowrap;
+      }
+
+      .ids .footer-links__item--left {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .ids .footer-links__item--center {
+        justify-self: center;
+        text-align: center;
+      }
+
+      .ids .footer-links__item--right {
+        justify-self: end;
+        text-align: right;
+      }
+
+      .ids .footer-links__item a {
+        color: rgb(var(--ids__text-RGB));
+        text-decoration: none;
+        transition: color 0.35s ease;
+      }
+
+      .ids .footer-links__item a:hover {
+        color: rgb(var(--ids__link-RGB));
+        transition: color 0s ease;
+      }
+
+      .ids .footer-links__item a:focus-visible {
+        outline: 2px solid rgb(var(--ids__text-RGB));
+        outline-offset: 0.15em;
+      }
+
+      /* Стрелка ↗ справа от заголовка, поднята к его верхнему углу. */
+      .ids .footer-links__arrow {
+        display: inline-block;
+        position: relative;
+        top: -0.95em;
+        margin-left: 0.3em;
+        font-size: 0.5em;
+        font-weight: 400;
+        letter-spacing: normal;
+        line-height: 1;
+        transition: transform 0.35s ease;
+      }
+
+      .ids .footer-links__item a:hover .footer-links__arrow {
+        transform: translate(0.14em, -0.14em);
+        transition: transform 0s ease;
+      }
+    </style>
+<style>
+@media (width < 765px) {
+  .ids ol:has(a[href^="http"]),
+  .ids li:has(a[href^="http"]),
+  .ids a[href^="http"],
+  .ids a[href^="http"] p {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .ids a[href^="http"] {
+    padding: 0.4em 0 !important;
+  }
+}
+</style>
+  </head>
+
+<body class="ids">
+<script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function () {
+    window.scrollTo(0, 0);
+  });
+  </script>
+
+<header class="hero-header">
+    <nav class="main-nav ids__wrapper L" aria-label="Основная навигация">
+        <a class="nav-btn" href="https://t.me/strijyngd" target="_blank" rel="noopener">TG</a>
+        <a class="nav-btn" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+</header>
+
+<header class="scroll-header" id="scroll-header">
+    <nav class="main-nav ids__wrapper L" aria-label="Основная навигация при прокрутке">
+        <a class="nav-btn" href="https://t.me/strijyngd" target="_blank" rel="noopener">TG</a>
+        <img class="header__naming" src="images/gallery/naming_dw.webp" alt="">
+        <a class="nav-btn" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+</header>
+
+<div class="hero-layout">
+  <section class="hero-3d" id="hero-3d" tabindex="0" aria-label="3D-персонаж: покрутите модель мышью или стрелками">
+      <div class="hero-3d__backdrop" aria-hidden="true">
+        <div class="ids__wrapper L">
+          <picture>
+            <source media="(max-width: 764px)" srcset="images/gallery/naming_dw.webp">
+            <img src="images/gallery/naming_full.webp" alt="">
+          </picture>
+        </div>
+      </div>
+    <div class="hero-3d__loader" role="status">
+      <div class="hero-3d__spinner"></div>
+      <p class="hero-3d__loader-text">Загрузка 3D-модели…</p>
+    </div>
+    <div class="hero-about-naming" aria-hidden="true">
+      <div class="ids__wrapper L">
+        <img src="images/gallery/naming_about.webp" alt="">
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="progress" aria-label="Прогресс чтения">
+  <div class="ids__wrapper L">
+    <div class="progress__track" id="progress-track">
+      <img class="progress__char" id="progress-char" src="images/stand_w.webp" data-stand="images/stand_w.webp" data-walk="images/walk_w.webp" alt="" aria-hidden="true">
+      <img class="progress__dot progress__dot--start" src="images/dot_w.webp" alt="" aria-hidden="true">
+      <div class="progress__line"></div>
+      <img class="progress__dot progress__dot--end" src="images/dot_w.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    var char = document.getElementById('progress-char');
+    var track = document.getElementById('progress-track');
+    if(!char || !track) return;
+    var stand = char.dataset.stand || 'images/stand_w.webp';
+    var walk = char.dataset.walk || 'images/walk_w.webp';
+    var mode = 'stand';
+    var ticking = false;
+    var settle;
+    var swapTimer;
+    // Было ~16 мс за кадр, затем 56 и 73 мс; теперь ещё на 20% медленнее — 88 мс.
+    var SWAP_DELAY = 88;
+
+    function toStand(){
+      clearTimeout(swapTimer);
+      swapTimer = null;
+      char.src = stand;
+      mode = 'stand';
+    }
+
+    function swap(){
+      char.src = mode === 'stand' ? walk : stand;
+      mode = mode === 'stand' ? 'walk' : 'stand';
+      swapTimer = setTimeout(swap, SWAP_DELAY);
+    }
+
+    function place(){
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = maxScroll > 0
+        ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+        : 0;
+      var dots = track.querySelectorAll('.progress__dot');
+      var startDot = dots[0];
+      var endDot = dots[dots.length - 1];
+      if(!startDot || !endDot) return;
+
+      // Центр персонажа совпадает с центром точки, над которой он стоит.
+      var startLeft = startDot.offsetLeft + startDot.offsetWidth / 2 - char.offsetWidth / 2;
+      var endLeft = endDot.offsetLeft + endDot.offsetWidth / 2 - char.offsetWidth / 2;
+      char.style.left = (startLeft + progress * (endLeft - startLeft)) + 'px';
+    }
+
+    window.addEventListener('scroll', function(){
+      if(!ticking){
+        window.requestAnimationFrame(function(){
+          place();
+          ticking = false;
+        });
+        ticking = true;
+      }
+      if(!swapTimer) swap();
+      clearTimeout(settle);
+      settle = setTimeout(toStand, 150);
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2){
+        toStand();
+      }
+    }, {passive:true});
+
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    toStand();
+    place();
+  })();
+</script>
+
+<script>
+  (function(){
+    function init(){
+      var header = document.getElementById('scroll-header');
+      var about = document.getElementById('about');
+      if(!header || !about) return;
+
+      function update(){
+        // Header выплывает сверху, когда блок «Я Серёжа» подходит к экрану.
+        var show = about.getBoundingClientRect().top <= window.innerHeight * 0.6;
+        header.classList.toggle('is-visible', show);
+      }
+
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if(ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function(){
+          update();
+          ticking = false;
+        });
+      }, {passive:true});
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      update();
+    }
+
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<div class="ids__space XL"></div>
+
+<main>
+  <div class="about ids__wrapper L" id="about" data-reveal-root>
+    <div class="about__sticky">
+      <div class="about__showcase">
+        <div class="about__visual" role="group" aria-label="Направления">
+          <button type="button" class="about__image-btn" data-key="identic" aria-label="identic">
+            <img class="about__image-base" src="images/gallery/identic.webp" alt="">
+            <img class="about__image-white" src="images/gallery/identic_w.webp" alt="">
+          </button>
+          <button type="button" class="about__image-btn" data-key="poligraphy" aria-label="poligraphy">
+            <img class="about__image-base" src="images/gallery/poligraphy.webp" alt="">
+            <img class="about__image-white" src="images/gallery/upd_poligraphy_w.webp" alt="">
+          </button>
+          <button type="button" class="about__image-btn" data-key="interfaces" aria-label="interfaces">
+            <img class="about__image-base" src="images/gallery/interfaces.webp" alt="">
+            <img class="about__image-white" src="images/gallery/interfaces_w.webp" alt="">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="ids__space L"></div>
+
+<main>
+<div>
+<div class="section" id="projects">
+<div class="ids__wrapper L">
+<div class="ids__space M"></div>
+<div class="ids__sequence XL gap-L">
+
+                  <div class="ids__sequence-item ids__sequence-item--feature" data-category="branding">
+                 <a href="motherofcuts.html" class="moc-card moc-card--feature">
+                  <figure class="moc-card__figure">
+                    <img src="images/gallery/moc_bunner_1.webp" alt="Mother of cuts">
+                  </figure>
+                  <div class="moc-card__body">
+                    <div class="moc-card__tags">
+                      <p>Айдентика</p>
+                      <p>Креативы</p>
+                      <p>Препресс</p>
+                    </div>
+                    <div class="ids__space L"></div>
+                    <div class="moc-card__header-row">
+                      <h3 class="moc-heading moc-heading--paragraph">Фирменный стиль для бренда барбера</h3>
+                      <div class="moc-card__button"><button class="header-btn">↗</button></div>
+                    </div>
+                    <div class="ids__space S"></div>
+                    <p class="moc-card__text">Mother of cuts — личный бренд барбера для молодой
+                    аудитории, объединяющий винтаж, гранж и дерзкую эстетику.</p>
+                  </div>
+                </a>
+                </div>
+  
+                  <div class="ids__sequence-item ids__sequence-item--feature" data-category="branding">
+                 <a href="agromir_new.html" class="moc-card moc-card--feature">
+                  <figure class="moc-card__figure">
+                    <img src="images/gallery/agromir_bunner_upd.webp" alt="AgroMir">
+                  </figure>
+                  <div class="moc-card__body">
+                    <div class="moc-card__tags">
+                      <p>Айдентика</p>
+                      <p>Дизайн упаковки</p>
+                    </div>
+                    <div class="ids__space L"></div>
+                    <div class="moc-card__header-row">
+                      <h3 class="moc-heading moc-heading--paragraph">Айдентика для холдинга «Агромир»</h3>
+                      <div class="moc-card__button"><button class="header-btn">↗</button></div>
+                    </div>
+                    <div class="ids__space S"></div>
+                    <p class="moc-card__text">Современная, передающая технологичность, качество и безопасность
+                        айдентика для агрохолдинга: логотип с модульными паттернами, из которых можно создавать
+                        разнообразные композиции.</p>
+                  </div>
+                </a>
+                </div>
+  
+                <div class="ids__sequence-item ids__sequence-item--feature" data-category="branding">
+                 <a href="newtech_new.html" class="moc-card moc-card--feature">
+                  <figure class="moc-card__figure">
+                    <img src="images/gallery/newtech_main_bunner.webp" alt="Mother of cuts">
+                  </figure>
+                  <div class="moc-card__body">
+                    <div class="moc-card__tags">
+                      <p>Айдентика</p>
+                      <p>Дизайн упаковки</p>
+                    </div>
+                    <div class="ids__space L"></div>
+                    <div class="moc-card__header-row">
+                      <h3 class="moc-heading moc-heading--paragraph">Ребрендинг провайдера «Новые технологии»</h3>
+                      <div class="moc-card__button"><button class="header-btn">↗</button></div>
+                    </div>
+                    <div class="ids__space S"></div>
+                    <p class="moc-card__text">Нужно было создать этикетку для продукта, которая выделяется на полке
+                        и помогает быстро считывать ключевую информацию. Важно было сделать дизайн гибким: содержимое
+                        этикетки должно легко адаптироваться под разные продукты без пересборки всей композиции.</p>
+                  </div>
+                </a>
+                </div>
+  
+                <div class="ids__sequence-item ids__sequence-item--feature" data-category="branding">
+                 <a href="better_ui_new.html" class="moc-card moc-card--feature">
+                  <figure class="moc-card__figure">
+                    <img src="images/gallery/better_ui_button.webp" alt="Mother of cuts">
+                  </figure>
+                  <div class="moc-card__body">
+                    <div class="moc-card__tags">
+                      <p>Айдентика</p>
+                      <p>Дизайн упаковки</p>
+                    </div>
+                    <div class="ids__space L"></div>
+                    <div class="moc-card__header-row">
+                      <h3 class="moc-heading moc-heading--paragraph">Дизайн-исследование сервиса покупки билетов</h3>
+                      <div class="moc-card__button"><button class="header-btn">↗</button></div>
+                    </div>
+                    <div class="ids__space S"></div>
+                    <p class="moc-card__text">Сервис работает внутри государственной платформы со строгой синей
+                        визуальной системой. Главная проблема — интерфейс не подводил пользователя к целевому действию
+                        и усложнял выбор.</p>
+                  </div>
+                </a>
+                </div>
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<div class="ids__space XL"></div>
+
+<footer id="contacts">
+  <div class="ids__space L"></div>
+  <div class="ids__wrapper L">
+    <nav class="footer-links" aria-label="Контакты и соцсети">
+      <h2 class="footer-links__item footer-links__item--left"><a href="https://t.me/strijyngd" target="_blank" rel="noopener noreferrer">Telegram<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+      <h2 class="footer-links__item footer-links__item--center"><a href="mailto:strijyn@proton.me">strijyn@proton.me<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+      <h2 class="footer-links__item footer-links__item--right"><a href="https://www.instagram.com/strijyn/" target="_blank" rel="noopener noreferrer">Instagram<span class="footer-links__arrow" aria-hidden="true">↗</span></a></h2>
+    </nav>
+  </div>
+  <div class="ids__space XL"></div>
+</footer>
+  
+<div class="ids__space XL"></div>
+
+  <script src="./js/lib/photoswipe.umd.min.js"></script>
+  <script src="./js/lib/photoswipe-lightbox.umd.min.js"></script>
+  <script src="./js/gallery.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./js/pixel-load.js"></script>
+  <script type="module">
+    import { initPixelCards } from './js/pixel-load.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initPixelCards();
+    });
+  </script>
+  <script src="./js/sleepy.js"></script>
+  <script src="./js/footnotes.js"></script>
+  <script src="./js/promo-block.js"></script>
+  <script src="./js/prepositions.js?v=1"></script>
+  <script src="./js/text-reveal.js?v=3"></script>
+  <script src="./js/about-scroll.js?v=5"></script>
+  <!-- <script src="./js/projects-slider.js?v=8"></script> -->
+  <script src="./js/strip-brackets.js?v=1"></script>
+  <script src="./js/smooth-scroll.js?v=4"></script>
+
+  <script type="module" src="./js/tree.js?v=20"></script>
+
+  <script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('main-nav');
+
+  if (burger && nav) {
+      const setMenuOpen = (open) => {
+          nav.classList.toggle('is-open', open);
+          burger.classList.toggle('open', open);
+          burger.setAttribute('aria-expanded', String(open));
+          document.documentElement.classList.toggle('no-scroll', open);
+          document.body.classList.toggle('no-scroll', open);
+      };
+
+      burger.addEventListener('click', () => {
+          setMenuOpen(!nav.classList.contains('is-open'));
+      });
+
+      nav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+              setMenuOpen(false);
+          }
+      });
+
+      const desktopQuery = window.matchMedia('(width >= 766px)');
+      desktopQuery.addEventListener('change', (event) => {
+          if (event.matches) setMenuOpen(false);
+      });
+  }
+  </script>
+</body>
+</html>
